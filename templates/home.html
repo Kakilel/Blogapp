@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Postly - Home{% endblock %}
+
+{% block content %}
+<script></script>
+<link rel="stylesheet" href="{% static 'home.css' %}">
+
+<div class="search-bar">
+    <form method="get" action="{% url 'App:post_list' %}">
+        <input 
+            type="text" 
+            name="q" 
+            placeholder="Search posts..." 
+            value="{{ request.GET.q|default:'' }}" 
+            class="search-input"
+        >
+        <button type="submit" class="search-button">Search</button>
+    </form>
+</div>
+
+
+<section class="hero">
+    <div class="featured-posts">
+        {% for post in featured_posts %}
+        <div class="featured-card">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <img src="{% static 'default-post.jpg' %}" alt="{{ post.title }}">
+            {% endif %}
+            <div class="overlay">
+                <h2><a href="{% url 'App:post_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p>{{ post.content|truncatewords:25 }}</p>
+                <p><span class="post-views" data-post-id="{{ post.id }}">{{ post.views }} views</span></p>
+            </div>
+        </div>
+
+        {% empty %}
+            <p>No featured posts yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<main class="container">
+    <div class="content">
+        <h1>Latest Posts</h1>
+        {% for post in latest_posts %}
+        <article class="post">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <img src="{% static 'default-post.jpg' %}" alt="{{ post.title }}">
+            {% endif %}
+            <div class="post-info">
+                <h2><a href="{% url 'App:post_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p class="meta">
+                    By {{ post.author.username }} | {{ post.published_date|date:"M d, Y" }}
+                    {% if post.category %}| {{ post.category.name }}{% endif %}
+                </p>
+                <p>{{ post.content|truncatewords:30 }}</p>
+                <a href="{% url 'App:post_detail' post.pk %}" class="read-more">Read More →</a>
+            </div>
+        </article>
+        {% empty %}
+        <p>No posts found.</p>
+        {% endfor %}
+        <div class="pagination">
+            {% if latest_posts.has_previous %}
+                <a href="?page={{ latest_posts.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">&laquo; Previous</a>
+            {% endif %}
+
+            {% for num in latest_posts.paginator.page_range %}
+                {% if num == latest_posts.number %}
+                    <span class="current">{{ num }}</span>
+                {% elif num > latest_posts.number|add:'-3' and num < latest_posts.number|add:'3' %}
+                    <a href="?page={{ num }}{% if selected_category %}&category={{ selected_category }}{% endif %}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if latest_posts.has_next %}
+                <a href="?page={{ latest_posts.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">Next &raquo;</a>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <aside class="sidebar">
+        <div class="categories">
+            <h2>Categories</h2>
+            <ul>
+                {% for category in categories %}
+                <li>
+                    <a href="{% url 'App:post_list' %}?category={{ category.slug }}"
+                        class="{% if selected_category == category.slug %}active{% endif %}">
+                        {{ category.name }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li>No categories yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+
+        <div class="recent-comments">
+            <h2>Recent Comments</h2>
+            <ul>
+                {% for comment in recent_comments %}
+                    <li>
+                        {{ comment.author.username }} on 
+                        <a href="{% url 'App:post_detail' comment.post.pk %}">
+                            {{ comment.post.title }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li>No recent comments.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+</main>
+<script src="{% static 'js/post.js' %}"></script>
+{% endblock %}

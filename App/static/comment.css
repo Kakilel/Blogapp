@@ -1,0 +1,96 @@
+:root {
+  --color-bg: #f5f7fa;       
+  --color-primary: #1e3a5f;   
+  --color-accent: #e85d75;    
+  --color-secondary: #2e8b8b; 
+  --color-text: #2b2b2b;      
+  --color-muted: #a0a7b5;    
+}
+
+body {
+  background: var(--color-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--color-text);
+}
+
+.comment-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.comment-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.comment-form p {
+  margin-bottom: 1.2rem;
+}
+
+.comment-form label {
+  font-weight: 600;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.comment-form input[type="text"],
+.comment-form textarea {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.comment-form input[type="text"]:focus,
+.comment-form textarea:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(46, 139, 139, 0.2);
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.submit-btn,
+.cancel-btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submit-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+}
+
+.submit-btn:hover {
+  background: #d94a63;
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--color-secondary);
+  border: 2px solid var(--color-secondary);
+}
+
+.cancel-btn:hover {
+  background: var(--color-secondary);
+  color: #fff;
+}
